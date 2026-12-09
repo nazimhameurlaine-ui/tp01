@@ -22,7 +22,7 @@ $stmtAnalyse = $pdo->query("
     SELECT COUNT(*)
     FROM `message` m
     JOIN `user` u ON u.id = m.destinataire_id
-    WHERE u.role IN ('Analyse', 'Analyste') OR m.destinataire_role IN ('Analyse', 'Analyste')
+    WHERE u.role IN ('Analyse', 'Analyste', 'Analyst') OR m.destinataire_role IN ('Analyse', 'Analyste', 'Analyst')
 ");
 $nbMessagesAnalyse = (int)($stmtAnalyse ? $stmtAnalyse->fetchColumn() : 0);
 
@@ -49,7 +49,7 @@ $stmtParCompte = $pdo->query("
         MAX(m.date_envoi) AS dernier_envoi
     FROM `user` u
     LEFT JOIN `message` m ON m.destinataire_id = u.id
-    WHERE u.role IN ('Analyse', 'Analyste', 'Enseignant', 'Enseignants')
+    WHERE u.role IN ('Analyse', 'Analyste', 'Analyst', 'Enseignant', 'Enseignants')
     GROUP BY u.id, u.email, u.role
     ORDER BY nb_recus DESC, u.role ASC, u.email ASC
 ");
@@ -63,7 +63,7 @@ $colorsComptes = [];
 foreach ($comptesMessages as $c) {
     $labelsComptes[] = (string)$c['email'];
     $dataComptes[]   = (int)$c['nb_recus'];
-    $isAnalyse = in_array($c['role'], ['Analyse', 'Analyste'], true);
+    $isAnalyse = in_array($c['role'], ['Analyse', 'Analyste', 'Analyst'], true);
     $colorsComptes[] = $isAnalyse ? 'rgba(126, 34, 206, 0.85)' : 'rgba(16, 185, 129, 0.85)';
 }
 
@@ -262,8 +262,8 @@ require __DIR__ . '/../includes/header.php';
                 <tbody>
                     <?php foreach ($comptesMessages as $idx => $cm): ?>
                         <?php
-                        $roleBadge = in_array($cm['role'], ['Analyse', 'Analyste'], true) ? 'analyse' : 'enseignant';
-                        $roleIcon  = in_array($cm['role'], ['Analyse', 'Analyste'], true) ? '📊' : '👨‍🏫';
+                        $roleBadge = in_array($cm['role'], ['Analyse', 'Analyste', 'Analyst'], true) ? 'analyse' : 'enseignant';
+                        $roleIcon  = in_array($cm['role'], ['Analyse', 'Analyste', 'Analyst'], true) ? '📊' : '👨‍🏫';
                         $pctCompte = $totalMessages > 0 ? round(($cm['nb_recus'] / $totalMessages) * 100, 1) : 0;
                         ?>
                         <tr>
@@ -340,7 +340,7 @@ require __DIR__ . '/../includes/header.php';
                             </td>
                             <td>
                                 <?php
-                                $roleBadge = in_array($m['destinataire_role'], ['Analyse', 'Analyste'], true) ? 'analyse' : 'enseignant';
+                                $roleBadge = in_array($m['destinataire_role'], ['Analyse', 'Analyste', 'Analyst'], true) ? 'analyse' : 'enseignant';
                                 ?>
                                 <span class="user-pill <?= $roleBadge ?>" style="font-size: 11px; padding: 2px 8px;">
                                     <?= h($m['destinataire_role']) ?>

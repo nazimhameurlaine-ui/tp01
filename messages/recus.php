@@ -11,7 +11,7 @@ $userId = (int)($userCourant['id'] ?? 0);
 $userRole = (string)($userCourant['role'] ?? '');
 
 // Vérification du rôle autorisé (Analyse, Enseignant, ou Admin)
-if (!in_array($userRole, ['Analyse', 'Analyste', 'Enseignant', 'Enseignants', 'Admin'], true)) {
+if (!in_array($userRole, ['Analyse', 'Analyste', 'Analyst', 'Enseignant', 'Enseignants', 'Admin'], true)) {
     header('Location: ../login.php');
     exit;
 }

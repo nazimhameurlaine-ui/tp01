@@ -51,7 +51,7 @@ function est_user(): bool
 function est_analyse(): bool
 {
     $u = utilisateur_connecte();
-    return $u !== null && in_array($u['role'] ?? '', ['Analyse', 'Analyste'], true);
+    return $u !== null && in_array($u['role'] ?? '', ['Analyse', 'Analyste', 'Analyst'], true);
 }
 
 /**
@@ -82,6 +82,7 @@ function page_selon_role(?string $role, string $base = ''): string
             return $base . 'index.php';
         case 'Analyse':
         case 'Analyste':
+        case 'Analyst':
             return $base . 'statistiques/statistiques.php';
         case 'Enseignant':
         case 'Enseignants':

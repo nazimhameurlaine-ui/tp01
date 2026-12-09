@@ -11,7 +11,7 @@ if (est_admin()) {
     header('Location: envoyer.php');
 } elseif (in_array($role, ['Controller', 'Controleur', 'Contrôleur'], true)) {
     header('Location: controller.php');
-} elseif (in_array($role, ['Analyse', 'Analyste', 'Enseignant', 'Enseignants'], true)) {
+} elseif (in_array($role, ['Analyse', 'Analyste', 'Analyst', 'Enseignant', 'Enseignants'], true)) {
     header('Location: recus.php');
 } else {
     header('Location: ../login.php');

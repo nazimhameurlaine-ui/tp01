@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmtDest->execute([':id' => $destinataireIdChoisi]);
         $destinataire = $stmtDest->fetch();
 
-        if (!$destinataire || !in_array($destinataire['role'], ['Enseignant', 'Enseignants', 'Analyse', 'Analyste'], true)) {
+        if (!$destinataire || !in_array($destinataire['role'], ['Enseignant', 'Enseignants', 'Analyse', 'Analyste', 'Analyst'], true)) {
             $erreur = "Le destinataire sélectionné n'est pas un compte Enseignant ou Analyse valide.";
         } else {
             $adminUser = utilisateur_connecte();
@@ -52,13 +52,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $stmtComptes = $pdo->query("
     SELECT id, email, role
     FROM `user`
-    WHERE role IN ('Enseignant', 'Enseignants', 'Analyse', 'Analyste')
-    ORDER BY FIELD(role, 'Enseignant', 'Enseignants', 'Analyse', 'Analyste'), email ASC
+    WHERE role IN ('Enseignant', 'Enseignants', 'Analyse', 'Analyste', 'Analyst')
+    ORDER BY FIELD(role, 'Enseignant', 'Enseignants', 'Analyse', 'Analyste', 'Analyst'), email ASC
 ");
 $tousComptes = $stmtComptes ? $stmtComptes->fetchAll() : [];
 
 $comptesEnseignants = array_filter($tousComptes, fn($c) => in_array($c['role'], ['Enseignant', 'Enseignants'], true));
-$comptesAnalyse     = array_filter($tousComptes, fn($c) => in_array($c['role'], ['Analyse', 'Analyste'], true));
+$comptesAnalyse     = array_filter($tousComptes, fn($c) => in_array($c['role'], ['Analyse', 'Analyste', 'Analyst'], true));
 
 // Récupération des derniers messages envoyés par l'administrateur
 $stmtHistorique = $pdo->query("
@@ -182,8 +182,8 @@ require __DIR__ . '/../includes/header.php';
                             </td>
                             <td>
                                 <?php
-                                $roleBadge = in_array($m['destinataire_role'], ['Analyse', 'Analyste'], true) ? 'analyse' : 'enseignant';
-                                $roleIcon  = in_array($m['destinataire_role'], ['Analyse', 'Analyste'], true) ? '📊' : '👨‍🏫';
+                                $roleBadge = in_array($m['destinataire_role'], ['Analyse', 'Analyste', 'Analyst'], true) ? 'analyse' : 'enseignant';
+                                $roleIcon  = in_array($m['destinataire_role'], ['Analyse', 'Analyste', 'Analyst'], true) ? '📊' : '👨‍🏫';
                                 ?>
                                 <span class="user-pill <?= $roleBadge ?>" style="font-size: 11.5px; padding: 3px 10px;">
                                     <?= $roleIcon . ' ' . h($m['destinataire_role']) ?>

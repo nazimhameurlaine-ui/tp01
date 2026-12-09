@@ -81,7 +81,7 @@ $userSession = function_exists('utilisateur_connecte') ? utilisateur_connecte() 
 $roleSession = $userSession['role'] ?? null;
 
 $nbMsgRecus = 0;
-if ($userSession && in_array($roleSession, ['Analyse', 'Analyste', 'Enseignant', 'Enseignants'], true) && isset($pdo)) {
+if ($userSession && in_array($roleSession, ['Analyse', 'Analyste', 'Analyst', 'Enseignant', 'Enseignants'], true) && isset($pdo)) {
     try {
         $stM = $pdo->prepare('SELECT COUNT(*) FROM message WHERE destinataire_id = :uid');
         $stM->execute([':uid' => $userSession['id']]);
@@ -112,7 +112,7 @@ if ($userSession && in_array($roleSession, ['Analyse', 'Analyste', 'Enseignant',
                 </span>
                 <a href="<?= $base ?>logout.php" class="btn-logout" title="Se déconnecter">Déconnexion</a>
             </div>
-        <?php elseif (in_array($roleSession, ['Analyse', 'Analyste'], true)): ?>
+        <?php elseif (in_array($roleSession, ['Analyse', 'Analyste', 'Analyst'], true)): ?>
             <a href="<?= $base ?>statistiques/statistiques.php" class="<?= $isStatistiquesActive ? 'active' : '' ?>">Statistiques</a>
             <a href="<?= $base ?>messages/recus.php" class="<?= $isRecusActive ? 'active' : '' ?>">
                 Messages Reçus<?php if ($nbMsgRecus > 0): ?><span class="badge-count"><?= $nbMsgRecus ?></span><?php endif; ?>
